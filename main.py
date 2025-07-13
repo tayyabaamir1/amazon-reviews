@@ -76,6 +76,13 @@ with col2:
 
 st.metric("Exact Match Accuracy", f"{accuracy:.2%}")
 
+st.subheader("Actual vs Predicted Ratings")
+col1, col2 = st.columns(2)
+with col1:
+    st.metric("Number of Exact Matches", (y_test == predictions).sum())
+with col2:
+    st.metric("Number of Incorrect Matches", (y_test != predictions).sum())
+
 # --- Visualisation ---
 fig3, ax3 = plt.subplots(figsize=(6, 4))
 sns.regplot(x=y_test, y=predictions, ax=ax3, scatter_kws={"alpha": 0.4})
